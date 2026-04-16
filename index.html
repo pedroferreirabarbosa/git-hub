@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProFocus — Foque no que importa</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px 100px;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: #e94560; }
+
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.85;
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(233,69,96,.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(233,69,96,.5);
+    }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      opacity: 0.55;
+    }
+
+    /* BENEFÍCIOS */
+    .benefits {
+      padding: 80px 20px;
+      text-align: center;
+      background: #f8f9ff;
+    }
+
+    .benefits h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .benefits .sub {
+      color: #666;
+      margin-bottom: 56px;
+      font-size: 1rem;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 28px;
+      width: 280px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07);
+      transition: transform .2s;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .card .icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+
+    /* PROVA SOCIAL */
+    .testimonials {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .testimonials h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+    }
+
+    .testi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .testi {
+      background: #f8f9ff;
+      border-left: 4px solid #e94560;
+      border-radius: 8px;
+      padding: 28px;
+      width: 260px;
+      text-align: left;
+    }
+
+    .testi p { font-size: 0.95rem; line-height: 1.7; color: #444; margin-bottom: 16px; }
+
+    .testi .author { font-weight: 700; font-size: 0.9rem; color: #1a1a2e; }
+    .testi .role   { font-size: 0.8rem; color: #999; }
+
+    /* PREÇO */
+    .pricing {
+      padding: 80px 20px;
+      background: #f8f9ff;
+      text-align: center;
+    }
+
+    .pricing h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .pricing .sub { color: #666; margin-bottom: 48px; }
+
+    .price-box {
+      display: inline-block;
+      background: #fff;
+      border-radius: 16px;
+      padding: 48px 56px;
+      box-shadow: 0 4px 32px rgba(0,0,0,.1);
+      position: relative;
+    }
+
+    .price-box .popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e94560;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 20px;
+    }
+
+    .price-box .old-price {
+      text-decoration: line-through;
+      color: #aaa;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .price-box .price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      line-height: 1;
+    }
+
+    .price-box .price span { font-size: 1.2rem; vertical-align: top; margin-top: 8px; display: inline-block; }
+
+    .price-box .period { color: #999; font-size: 0.9rem; margin-bottom: 28px; }
+
+    .price-box ul {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .price-box ul li {
+      padding: 8px 0;
+      font-size: 0.95rem;
+      color: #444;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .price-box ul li::before {
+      content: "✓ ";
+      color: #e94560;
+      font-weight: 700;
+    }
+
+    /* CTA FINAL */
+    .cta-final {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      text-align: center;
+      color: #fff;
+    }
+
+    .cta-final h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-final p {
+      opacity: .75;
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #aaa;
+      background: #1a1a2e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Lançamento 2026</div>
+    <h1>Produtividade sem<br><span>distrações</span></h1>
+    <p>O ProFocus é o método definitivo para você eliminar procrastinação, manter o foco e entregar mais em menos tempo.</p>
+    <a href="#preco" class="btn-primary">Quero começar agora →</a>
+    <p class="hero-note">Acesso imediato · Garantia de 7 dias · Sem fidelidade</p>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits">
+    <h2>Por que o ProFocus funciona?</h2>
+    <p class="sub">Método baseado em ciência, aplicado em minutos por dia.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Foco profundo</h3>
+        <p>Técnicas validadas para entrar em estado de flow e manter concentração por horas.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Resultados rápidos</h3>
+        <p>Sinta a diferença já na primeira semana com rotinas simples e eficazes.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Acesso onde quiser</h3>
+        <p>Plataforma online disponível 24h no celular, tablet ou computador.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="testimonials">
+    <h2>Quem já usou aprovou</h2>
+    <div class="testi-grid">
+      <div class="testi">
+        <p>"Em 2 semanas dobrei minha produtividade. Nunca mais perdi prazo no trabalho."</p>
+        <div class="author">Ana Carolina S.</div>
+        <div class="role">Designer Freelancer</div>
+      </div>
+      <div class="testi">
+        <p>"Simples, direto e eficaz. Exatamente o que eu precisava para sair da procrastinação."</p>
+        <div class="author">Rafael M.</div>
+        <div class="role">Desenvolvedor</div>
+      </div>
+      <div class="testi">
+        <p>"O melhor investimento que fiz no ano. Vale cada centavo."</p>
+        <div class="author">Juliana P.</div>
+        <div class="role">Empreendedora</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREÇO -->
+  <section class="pricing" id="preco">
+    <h2>Investimento único</h2>
+    <p class="sub">Sem mensalidade. Pague uma vez e acesse para sempre.</p>
+    <div class="price-box">
+      <div class="popular">Mais popular</div>
+      <div class="old-price">De R$ 197,00</div>
+      <div class="price"><span>R$</span> 97</div>
+      <div class="period">pagamento único</div>
+      <ul>
+        <li>Acesso completo ao método ProFocus</li>
+        <li>Planilha de planejamento semanal</li>
+        <li>Atualizações gratuitas para sempre</li>
+        <li>Suporte por e-mail</li>
+        <li>Garantia total de 7 dias</li>
+      </ul>
+      <a href="#" class="btn-primary">Garantir meu acesso agora</a>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <h2>Comece hoje. Sem risco.</h2>
+    <p>Se em 7 dias você não estiver satisfeito, devolvemos 100% do seu dinheiro.</p>
+    <a href="#preco" class="btn-primary">Quero o ProFocus →</a>
+  </section>
+
+  <footer>
+    © 2026 ProFocus · Todos os direitos reservados
+  </footer>
+
+</body>
+</html>
